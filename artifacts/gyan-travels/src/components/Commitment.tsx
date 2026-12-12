@@ -26,7 +26,8 @@ const commitments = [
 
 export function Commitment() {
   return (
-    <section className="py-20" style={{ background: "#050914" }}>
+    <section className="relative py-20" style={{ background: "#101F1C" }}>
+      <div className="absolute top-0 inset-x-0 h-px hairline-gold" />
       <div className="container mx-auto px-4">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -34,12 +35,13 @@ export function Commitment() {
           viewport={{ once: true }}
           className="text-center mb-14"
         >
-          <h2 className="font-poppins text-4xl md:text-5xl font-black text-white mb-4">
-            Our <span className="text-gradient-gold">Commitment</span>
+          <h2 className="font-display text-4xl md:text-6xl font-semibold tracking-[-0.02em] text-white mb-4">
+            Our <span className="text-gradient-gold italic font-semibold">Commitment</span>
           </h2>
-          <p className="text-white/60 text-lg max-w-xl mx-auto">
+          <p className="text-[#F5F2EC]/75 text-lg max-w-xl mx-auto">
             Four pillars that define everything we do
           </p>
+          <div className="h-px w-24 mx-auto mt-6 hairline-gold" />
         </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
@@ -50,19 +52,20 @@ export function Commitment() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.1 }}
-              className="glass-panel p-6 flex items-start gap-5 hover:-translate-y-1 hover:border-primary/30 transition-all duration-300"
+              className="bg-[#162925] border border-[#34433D] rounded-2xl p-6 flex items-start gap-5 hover:-translate-y-1 hover:border-[#D9B77A]/55 transition-all duration-200 shadow-[inset_0_1px_0_rgba(235,211,165,0.08),0_16px_38px_-12px_rgba(12,23,21,0.5)]"
             >
-              <div className="w-12 h-12 rounded-xl bg-primary/20 border border-primary/30 flex items-center justify-center shrink-0">
-                <item.icon className="text-primary" size={24} />
+              <div className="w-12 h-12 rounded-xl bg-[#D9B77A]/15 border border-[#D9B77A]/35 flex items-center justify-center shrink-0">
+                <item.icon className="text-[#D9B77A]" size={24} />
               </div>
               <div>
-                <h3 className="font-poppins font-bold text-white text-lg mb-2">{item.title}</h3>
-                <p className="text-white/60 text-sm leading-relaxed">{item.description}</p>
+                <h3 className="font-bold text-white text-lg mb-2 tracking-tight">{item.title}</h3>
+                <p className="text-[#F5F2EC]/75 text-sm leading-relaxed">{item.description}</p>
               </div>
             </motion.div>
           ))}
         </div>
       </div>
+      <div className="absolute bottom-0 inset-x-0 h-px hairline-gold" />
     </section>
   );
 }

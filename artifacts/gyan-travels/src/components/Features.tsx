@@ -21,9 +21,8 @@ const cardVariants = [
 
 export function Features() {
   return (
-    <section id="features" className="py-24 bg-gradient-to-b from-[#0a1128] to-[#050914] relative overflow-hidden">
-      <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-primary/5 blur-[120px] -translate-y-1/2 translate-x-1/3 pointer-events-none" />
-
+    <section id="features" className="py-24 bg-gradient-to-b from-[#EAE6DF] to-[#F5F2EC] relative overflow-hidden scroll-mt-20">
+      <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-[#D9B77A]/10 blur-[120px] -translate-y-1/2 translate-x-1/3 pointer-events-none" />
       <div className="container mx-auto px-4 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -32,12 +31,13 @@ export function Features() {
           transition={{ duration: 0.6 }}
           className="text-center mb-14"
         >
-          <h2 className="text-4xl md:text-6xl font-black tracking-tighter text-white mb-4">
-            The <span className="text-gradient-gold">Gyan Travels</span> Edge
+          <h2 className="font-display text-4xl md:text-6xl font-semibold tracking-[-0.02em] text-[#171917] mb-4">
+            The <span className="text-gradient-gold-light italic font-semibold">Varanam</span> Edge
           </h2>
-          <p className="text-white/50 text-lg max-w-xl mx-auto">
+          <p className="text-[#626762] text-lg max-w-xl mx-auto">
             Bringing aviation-grade standards to Indian road travel with next-gen luxury coaches.
           </p>
+          <div className="h-px w-24 mx-auto mt-6 hairline-gold" />
         </motion.div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -47,21 +47,25 @@ export function Features() {
               initial={cardVariants[idx].initial}
               whileInView={cardVariants[idx].animate}
               viewport={{ once: true }}
-              transition={{ delay: idx * 0.1, duration: 0.6, type: "spring", bounce: 0.3 }}
-              whileHover={{ y: -8, scale: 1.02 }}
-              className="bg-white/[0.02] border border-white/5 rounded-3xl p-6 md:p-8 hover:bg-white/[0.04] transition-colors duration-500 group overflow-hidden relative cursor-default"
+              transition={{ delay: idx * 0.08, duration: 0.55, type: "spring", bounce: 0.25 }}
+              whileHover={{ y: -5 }}
+              className="glass-panel-light rounded-3xl p-6 md:p-8 hover:border-[#D9B77A] hover:shadow-[0_18px_40px_-12px_rgba(12,23,21,0.14)] transition-all duration-200 group overflow-hidden relative cursor-default"
             >
-              <div className="absolute inset-0 bg-gradient-to-br from-primary/0 to-primary/0 group-hover:from-primary/5 group-hover:to-transparent transition-all duration-500 rounded-3xl pointer-events-none" />
+              <div className="absolute inset-0 bg-gradient-to-br from-[#D9B77A]/0 to-[#D9B77A]/0 group-hover:from-[#D9B77A]/8 group-hover:to-transparent transition-all duration-300 rounded-3xl pointer-events-none" />
               <div className="relative z-10">
                 <motion.div
-                  whileHover={{ rotate: [0, -10, 10, 0], scale: 1.15 }}
-                  transition={{ duration: 0.4 }}
-                  className="w-12 h-12 md:w-14 md:h-14 rounded-2xl bg-primary/10 border border-primary/20 text-primary mb-5 flex items-center justify-center"
+                  whileHover={{ rotate: [0, -8, 8, 0], scale: 1.08 }}
+                  transition={{ duration: 0.25 }}
+                  className="w-12 h-12 md:w-14 md:h-14 rounded-2xl bg-[#101F1C] border border-[#34433D] shadow-[inset_0_1px_0_rgba(235,211,165,0.15)] text-[#D9B77A] mb-5 flex items-center justify-center"
                 >
                   <feature.icon className="h-6 w-6 md:h-7 md:w-7" />
                 </motion.div>
-                <h3 className="text-lg md:text-xl font-bold text-white mb-2 tracking-tight">{feature.title}</h3>
-                <p className="text-sm md:text-base text-white/50 leading-relaxed group-hover:text-white/70 transition-colors duration-300">{feature.description}</p>
+                <h3 className="text-lg md:text-xl font-bold text-[#171917] mb-2 tracking-tight">
+                  {feature.title}
+                </h3>
+                <p className="text-sm md:text-base text-[#626762] leading-relaxed group-hover:text-[#171917]/85 transition-colors duration-200">
+                  {feature.description}
+                </p>
               </div>
             </motion.div>
           ))}

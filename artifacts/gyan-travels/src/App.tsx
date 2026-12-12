@@ -1,10 +1,6 @@
 import { Switch, Route, Router as WouterRouter } from "wouter";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { setBaseUrl } from "@workspace/api-client-react";
-
-if (import.meta.env.VITE_API_URL) {
-  setBaseUrl(import.meta.env.VITE_API_URL as string);
-}
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
@@ -22,6 +18,13 @@ import { Waitlist } from "@/components/Waitlist";
 import { Footer } from "@/components/Footer";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 
+import { BookingProvider } from "@/lib/booking-context";
+
+// Keep the existing deployment API endpoint configuration.
+if (import.meta.env.VITE_API_URL) {
+  setBaseUrl(import.meta.env.VITE_API_URL as string);
+}
+
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
@@ -32,21 +35,25 @@ const queryClient = new QueryClient({
 
 function Home() {
   return (
-    <div className="min-h-screen" style={{ background: "#050914" }}>
-      <Navbar />
-      <Hero />
-      <Stats />
-      <Routes />
-      <Features />
-      <Amenities />
-      <HowItWorks />
-      <WhyChoose />
-      <Commitment />
-      <FAQ />
-      <Waitlist />
-      <Footer />
-      <WhatsAppFloat />
-    </div>
+    <BookingProvider>
+      <div className="min-h-screen overflow-x-clip" style={{ background: "#101F1C" }}>
+        <Navbar />
+        <main>
+          <Hero />
+          <Stats />
+          <Routes />
+          <Features />
+          <Amenities />
+          <HowItWorks />
+          <WhyChoose />
+          <Commitment />
+          <FAQ />
+          <Waitlist />
+        </main>
+        <Footer />
+        <WhatsAppFloat />
+      </div>
+    </BookingProvider>
   );
 }
 

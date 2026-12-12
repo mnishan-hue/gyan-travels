@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@700;900&family=Rajdhani:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&display=swap');
 @import "tailwindcss";
 @import "tw-animate-css";
 @plugin "@tailwindcss/typography";
@@ -11,41 +11,32 @@
   --color-border: hsl(var(--border));
   --color-input: hsl(var(--input));
   --color-ring: hsl(var(--ring));
-
   --color-card: hsl(var(--card));
   --color-card-foreground: hsl(var(--card-foreground));
   --color-card-border: hsl(var(--card-border));
-
   --color-popover: hsl(var(--popover));
   --color-popover-foreground: hsl(var(--popover-foreground));
   --color-popover-border: hsl(var(--popover-border));
-
   --color-primary: hsl(var(--primary));
   --color-primary-foreground: hsl(var(--primary-foreground));
   --color-primary-border: var(--primary-border);
-
   --color-secondary: hsl(var(--secondary));
   --color-secondary-foreground: hsl(var(--secondary-foreground));
   --color-secondary-border: var(--secondary-border);
-
   --color-muted: hsl(var(--muted));
   --color-muted-foreground: hsl(var(--muted-foreground));
   --color-muted-border: var(--muted-border);
-
   --color-accent: hsl(var(--accent));
   --color-accent-foreground: hsl(var(--accent-foreground));
   --color-accent-border: var(--accent-border);
-
   --color-destructive: hsl(var(--destructive));
   --color-destructive-foreground: hsl(var(--destructive-foreground));
   --color-destructive-border: var(--destructive-border);
-
   --font-sans: var(--app-font-sans);
-  --font-serif: var(--app-font-serif);
+  --font-serif: var(--app-font-display);
   --font-mono: var(--app-font-mono);
-  --font-display: var(--app-font-poppins);
-  --font-poppins: var(--app-font-poppins);
-
+  --font-display: var(--app-font-display);
+  --font-poppins: var(--app-font-display);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -53,79 +44,64 @@
 }
 
 :root, .dark {
-  --button-outline: rgba(255,255,255, .10);
-  --badge-outline: rgba(255,255,255, .05);
+  /* Varanam Brand Palette */
+  --varanam-forest-deep: #101F1C;
+  --varanam-forest-black: #0C1715;
+  --varanam-forest-elevated: #162925;
+  --varanam-porcelain: #F5F2EC;
+  --varanam-limestone: #EAE6DF;
+  --varanam-white: #FFFFFF;
+  --varanam-gold: #D9B77A;
+  --varanam-gold-light: #EBD3A5;
+  --varanam-gold-rich: #9E7838;
+  --varanam-ink-primary: #171917;
+  --varanam-ink-secondary: #626762;
+  --varanam-border-light: #D8D4CC;
+  --varanam-border-dark: #34433D;
 
+  --button-outline: rgba(16, 31, 28, .14);
+  --badge-outline: rgba(217, 183, 122, .25);
   --opaque-button-border-intensity: 9;
+  --elevate-1: rgba(16, 31, 28, .04);
+  --elevate-2: rgba(16, 31, 28, .08);
 
-  --elevate-1: rgba(255,255,255, .04);
-  --elevate-2: rgba(255,255,255, .09);
-
-  --background: 224 60% 5%;
-  --foreground: 0 0% 100%;
-
-  --border: 224 30% 15%;
-
-  --card: 226 60% 10%;
-  --card-foreground: 0 0% 100%;
-  --card-border: 224 30% 15%;
-
-  --popover: 226 60% 10%;
-  --popover-foreground: 0 0% 100%;
-  --popover-border: 224 30% 15%;
-
-  --primary: 43 96% 58%;
-  --primary-foreground: 224 60% 5%;
-
-  --secondary: 224 30% 15%;
-  --secondary-foreground: 0 0% 100%;
-
-  --muted: 224 30% 15%;
-  --muted-foreground: 224 20% 70%;
-
-  --accent: 43 96% 58%;
-  --accent-foreground: 224 60% 5%;
-
+  --background: 168 32% 7%;
+  --foreground: 40 27% 95%;
+  --border: 156 13% 23%;
+  --card: 168 32% 9%;
+  --card-foreground: 40 27% 95%;
+  --card-border: 156 13% 23%;
+  --popover: 40 27% 95%;
+  --popover-foreground: 120 4% 9%;
+  --popover-border: 40 13% 82%;
+  --primary: 39 55% 66%;
+  --primary-foreground: 168 32% 9%;
+  --secondary: 38 22% 90%;
+  --secondary-foreground: 120 4% 9%;
+  --muted: 38 22% 90%;
+  --muted-foreground: 120 3% 39%;
+  --accent: 39 55% 66%;
+  --accent-foreground: 168 32% 9%;
   --destructive: 0 84% 60%;
   --destructive-foreground: 0 0% 100%;
+  --input: 40 13% 82%;
+  --ring: 39 55% 66%;
 
-  --input: 224 30% 15%;
-  --ring: 43 96% 58%;
-
-  --app-font-sans: 'Inter', sans-serif;
-  --app-font-poppins: 'Poppins', sans-serif;
-  --app-font-serif: Georgia, serif;
+  --app-font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --app-font-display: 'Cormorant Garamond', Georgia, serif;
+  --app-font-serif: 'Cormorant Garamond', Georgia, serif;
   --app-font-mono: Menlo, monospace;
   --radius: 0.5rem;
+  --shadow-sm: 0 2px 6px -1px rgb(12 23 21 / 0.05), 0 1px 2px -1px rgb(12 23 21 / 0.04);
+  --shadow: 0 8px 24px -6px rgb(12 23 21 / 0.08), 0 2px 6px -2px rgb(12 23 21 / 0.04);
+  --shadow-md: 0 14px 34px -8px rgb(12 23 21 / 0.12), 0 4px 10px -4px rgb(12 23 21 / 0.05);
+  --shadow-lg: 0 24px 56px -12px rgb(12 23 21 / 0.22), 0 8px 18px -6px rgb(12 23 21 / 0.08);
 
-  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-  --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
-  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
-  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
-
-  --chart-1: 43 96% 58%;
-  --chart-2: 43 80% 45%;
-  --chart-3: 224 60% 30%;
-  --chart-4: 224 40% 20%;
-  --chart-5: 0 0% 60%;
-
-  --sidebar: 226 60% 8%;
-  --sidebar-foreground: 0 0% 90%;
-  --sidebar-border: 224 30% 15%;
-  --sidebar-primary: 43 96% 58%;
-  --sidebar-primary-foreground: 224 60% 5%;
-  --sidebar-accent: 224 30% 15%;
-  --sidebar-accent-foreground: 0 0% 90%;
-  --sidebar-ring: 43 96% 58%;
-
-  --primary-border: hsl(43 96% 50%);
-  --secondary-border: hsl(224 30% 20%);
-  --muted-border: hsl(224 30% 20%);
-  --accent-border: hsl(43 96% 50%);
+  --primary-border: #C4A05E;
+  --secondary-border: #D8D4CC;
+  --muted-border: #D8D4CC;
+  --accent-border: #C4A05E;
   --destructive-border: hsl(0 84% 55%);
-  --sidebar-primary-border: hsl(43 96% 50%);
-  --sidebar-accent-border: hsl(224 30% 20%);
-
   --tracking-normal: 0em;
   --spacing: 0.25rem;
 }
@@ -135,31 +111,110 @@
     @apply border-border;
   }
   body {
-    @apply font-sans antialiased bg-background text-foreground;
+    @apply font-sans antialiased;
+    background-color: var(--varanam-porcelain);
+    color: var(--varanam-ink-primary);
   }
-  h1, h2, h3, h4, h5, h6 {
-    @apply font-poppins;
+  h1, h2 {
+    font-family: var(--app-font-display);
+    text-wrap: balance;
+  }
+  h3, h4, h5, h6 {
+    font-family: var(--app-font-sans);
   }
 }
 
 @layer utilities {
+  .font-display {
+    font-family: var(--app-font-display);
+  }
+
+  .font-poppins {
+    font-family: var(--app-font-display);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+
+  /* Dark surface glass panel (e.g. Hero / Commitment / Waitlist dark containers) */
   .glass-panel {
-    background: rgba(255,255,255,0.03);
-    backdrop-filter: blur(20px);
-    border: 1px solid rgba(255,255,255,0.08);
+    background: rgba(16, 31, 28, 0.92);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    border: 1px solid var(--varanam-border-dark);
+    box-shadow: inset 0 1px 0 rgba(235, 211, 165, 0.09), 0 20px 50px -12px rgba(12, 23, 21, 0.55);
     border-radius: 16px;
   }
-  .glass-input {
-    background: rgba(255,255,255,0.05);
-    backdrop-filter: blur(20px);
-    border: 1px solid rgba(255,255,255,0.10);
+
+  /* Light surface card with subtle specular top edge & layered warm charcoal elevation */
+  .glass-panel-light {
+    background: var(--varanam-white);
+    border: 1px solid rgba(216, 212, 204, 0.9);
+    border-radius: 16px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), var(--shadow);
   }
+
+  /* Warm porcelain booking widget panel with specular edge & luxury elevation */
+  .booking-panel-porcelain {
+    background: rgba(245, 242, 236, 0.95);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(217, 183, 122, 0.35);
+    border-radius: 18px;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.85),
+      0 28px 64px -14px rgba(12, 23, 21, 0.62),
+      0 0 0 1px rgba(16, 31, 28, 0.08);
+    transition: box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1), border-color 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .booking-panel-highlight {
+    border-color: #D9B77A;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.95),
+      0 28px 64px -12px rgba(12, 23, 21, 0.65),
+      0 0 0 3px rgba(217, 183, 122, 0.45);
+  }
+
+  /* Booking input fields on porcelain widget */
+  .glass-input {
+    background: var(--varanam-white);
+    border: 1px solid rgba(216, 212, 204, 0.95);
+    box-shadow: 0 1px 2px rgba(16, 31, 28, 0.04);
+    transition: border-color 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .glass-input:hover {
+    border-color: rgba(158, 120, 56, 0.55);
+  }
+
+  .glass-input:focus-within {
+    border-color: #9E7838;
+    box-shadow: 0 0 0 3px rgba(217, 183, 122, 0.22);
+  }
+
+  /* Champagne gold text gradient on dark backgrounds (#101F1C / #0C1715) */
   .text-gradient-gold {
-    background: linear-gradient(135deg, hsl(43,96%,58%), hsl(50,100%,70%));
+    background: linear-gradient(135deg, #D9B77A 0%, #F2DFB8 52%, #D9B77A 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
+
+  /* Warm brushed champagne bronze gradient for crisp >=4.5:1 contrast on light porcelain */
+  .text-gradient-gold-light {
+    background: linear-gradient(135deg, #946A24 0%, #BD9146 52%, #946A24 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Architectural champagne hairline divider */
+  .hairline-gold {
+    background: linear-gradient(90deg, transparent 0%, rgba(217, 183, 122, 0.45) 50%, transparent 100%);
+  }
+
   .shimmer-gold {
     position: relative;
     overflow: hidden;
@@ -168,19 +223,29 @@
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(90deg, transparent, rgba(255,200,50,0.08), transparent);
-    animation: shimmer 2.5s infinite;
+    background: linear-gradient(90deg, transparent, rgba(217, 183, 122, 0.08), transparent);
+    animation: shimmer 3.4s infinite;
+    pointer-events: none;
   }
   @keyframes shimmer {
-    0%{transform:translateX(-100%)}
-    100%{transform:translateX(100%)}
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    .shimmer-gold::before {
+      animation: none;
+    }
+  }
+
   .glow-primary {
-    box-shadow: 0 0 20px rgba(251,191,36,0.3), 0 0 40px rgba(251,191,36,0.1);
+    box-shadow: 0 10px 26px -6px rgba(12, 23, 21, 0.32), 0 0 18px rgba(217, 183, 122, 0.2);
   }
+
   .text-shadow-premium {
-    text-shadow: 0 2px 20px rgba(251,191,36,0.3);
+    text-shadow: 0 2px 24px rgba(12, 23, 21, 0.45);
   }
+
   .no-default-hover-elevate {}
   .no-default-active-elevate {}
   .toggle-elevate::before,

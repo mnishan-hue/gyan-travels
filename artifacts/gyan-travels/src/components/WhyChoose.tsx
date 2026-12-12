@@ -30,7 +30,8 @@ const cards = [
 
 export function WhyChoose() {
   return (
-    <section className="py-20" style={{ background: "#0a1128" }}>
+    <section className="relative py-20" style={{ background: "#F5F2EC" }}>
+      <div className="absolute top-0 inset-x-0 h-px hairline-gold" />
       <div className="container mx-auto px-4">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -38,12 +39,13 @@ export function WhyChoose() {
           viewport={{ once: true }}
           className="text-center mb-14"
         >
-          <h2 className="font-poppins text-4xl md:text-5xl font-black text-white mb-4">
-            Why Choose <span className="text-gradient-gold">Gyan Travels</span>
+          <h2 className="font-display text-4xl md:text-6xl font-semibold tracking-[-0.02em] text-[#171917] mb-4">
+            Why Choose <span className="text-gradient-gold-light italic font-semibold">Varanam</span>
           </h2>
-          <p className="text-white/60 text-lg max-w-xl mx-auto">
+          <p className="text-[#626762] text-lg max-w-xl mx-auto">
             The numbers speak. The experience speaks louder.
           </p>
+          <div className="h-px w-24 mx-auto mt-6 hairline-gold" />
         </motion.div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
@@ -54,14 +56,14 @@ export function WhyChoose() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.08 }}
-              className="glass-panel p-6 group hover:-translate-y-1 transition-all duration-300 relative overflow-hidden"
+              className="glass-panel-light p-6 group hover:-translate-y-1 hover:border-[#D9B77A] hover:shadow-[0_16px_34px_-10px_rgba(12,23,21,0.13)] transition-all duration-200 relative overflow-hidden"
             >
-              <div className="w-12 h-12 rounded-xl bg-primary/20 border border-primary/30 flex items-center justify-center mb-4">
-                <card.icon className="text-primary" size={24} />
+              <div className="w-12 h-12 rounded-xl bg-[#101F1C] border border-[#34433D] shadow-[inset_0_1px_0_rgba(235,211,165,0.15)] flex items-center justify-center mb-4">
+                <card.icon className="text-[#D9B77A]" size={24} />
               </div>
-              <p className="text-2xl font-black text-gradient-gold mb-1">{card.value}</p>
-              <h3 className="font-poppins font-bold text-white text-base mb-2">{card.title}</h3>
-              <p className="text-white/60 text-sm leading-relaxed">{card.description}</p>
+              <p className="font-display text-[1.75rem] leading-tight font-semibold tabular-nums text-gradient-gold-light mb-1">{card.value}</p>
+              <h3 className="font-bold text-[#171917] text-base mb-2 tracking-tight">{card.title}</h3>
+              <p className="text-[#626762] text-sm leading-relaxed">{card.description}</p>
             </motion.div>
           ))}
         </div>

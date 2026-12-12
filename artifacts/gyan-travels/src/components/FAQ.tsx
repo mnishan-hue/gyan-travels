@@ -4,12 +4,12 @@ import { Plus, Minus } from "lucide-react";
 
 const faqs = [
   {
-    q: "When will Gyan Travels officially launch?",
+    q: "When will Varanam Tour and Holidays officially launch?",
     a: "We are currently in the final stages of preparation. Join our waitlist to be among the first to know when we go live and to receive exclusive early-bird benefits.",
   },
   {
-    q: "What makes Gyan Travels different from other bus services?",
-    a: "Gyan Travels redefines road travel with hotel-grade sleeper coaches, real-time GPS tracking, verified professional drivers, and a digital-first booking experience — all at prices 20% lower than comparable luxury transport.",
+    q: "What makes Varanam Tour and Holidays different from other bus services?",
+    a: "Varanam redefines road travel with hotel-grade sleeper coaches, real-time GPS tracking, verified professional drivers, and a digital-first booking experience — all at prices 20% lower than comparable luxury transport.",
   },
   {
     q: "What amenities are available on board?",
@@ -41,7 +41,7 @@ export function FAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section id="faq" className="py-20" style={{ background: "#0a1128" }}>
+    <section id="faq" className="py-20 scroll-mt-20" style={{ background: "#F5F2EC" }}>
       <div className="container mx-auto px-4 max-w-3xl">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -49,12 +49,13 @@ export function FAQ() {
           viewport={{ once: true }}
           className="text-center mb-14"
         >
-          <h2 className="font-poppins text-4xl md:text-5xl font-black text-white mb-4">
-            Frequently Asked <span className="text-gradient-gold">Questions</span>
+          <h2 className="font-display text-4xl md:text-6xl font-semibold tracking-[-0.02em] text-[#171917] mb-4">
+            Frequently Asked <span className="text-gradient-gold-light italic font-semibold">Questions</span>
           </h2>
-          <p className="text-white/60 text-lg">
+          <p className="text-[#626762] text-lg">
             Everything you need to know before we launch
           </p>
+          <div className="h-px w-24 mx-auto mt-6 hairline-gold" />
         </motion.div>
 
         <div className="space-y-3">
@@ -65,19 +66,34 @@ export function FAQ() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.05 }}
-              className={`glass-panel overflow-hidden transition-all duration-300 ${openIndex === i ? "border-primary/40" : ""}`}
+              className={`glass-panel-light overflow-hidden transition-all duration-200 ${
+                openIndex === i ? "border-[#D9B77A] shadow-[0_12px_28px_-8px_rgba(12,23,21,0.12)]" : "border-[#D8D4CC]"
+              }`}
             >
               <button
+                type="button"
+                aria-expanded={openIndex === i}
                 onClick={() => setOpenIndex(openIndex === i ? null : i)}
                 className="w-full flex items-center justify-between p-5 md:p-6 text-left gap-4"
               >
-                <span className={`font-medium text-sm md:text-base leading-relaxed ${openIndex === i ? "text-primary" : "text-white"}`}>
+                <span
+                  className={`font-medium text-sm md:text-base leading-relaxed ${
+                    openIndex === i ? "text-[#101F1C] font-semibold" : "text-[#171917]"
+                  }`}
+                >
                   {faq.q}
                 </span>
-                <div className={`shrink-0 w-7 h-7 rounded-full flex items-center justify-center transition-all ${openIndex === i ? "bg-primary text-primary-foreground" : "border border-white/20 text-white/50"}`}>
+                <div
+                  className={`shrink-0 w-7 h-7 rounded-full flex items-center justify-center transition-all ${
+                    openIndex === i
+                      ? "bg-[#101F1C] text-[#D9B77A]"
+                      : "border border-[#D8D4CC] text-[#626762]"
+                  }`}
+                >
                   {openIndex === i ? <Minus size={14} /> : <Plus size={14} />}
                 </div>
               </button>
+
               <AnimatePresence>
                 {openIndex === i && (
                   <motion.div
@@ -86,8 +102,8 @@ export function FAQ() {
                     exit={{ height: 0, opacity: 0 }}
                     transition={{ duration: 0.25 }}
                   >
-                    <div className="border-t border-white/10 px-5 md:px-6 py-4">
-                      <p className="text-white/60 text-sm leading-relaxed">{faq.a}</p>
+                    <div className="border-t border-[#EAE6DF] px-5 md:px-6 py-4">
+                      <p className="text-[#626762] text-sm leading-relaxed">{faq.a}</p>
                     </div>
                   </motion.div>
                 )}
